@@ -1,0 +1,114 @@
+@import 'tailwindcss';
+
+/* ── 本の森 ｜ Design tokens ───────────────────────────────── */
+@theme {
+  --color-sumi: #1c1714;        /* 墨 — ink black */
+  --color-sumi-soft: #2c2520;
+  --color-kraft: #c9b291;       /* aged paper */
+  --color-washi: #f3ead7;       /* 和紙 — warm paper */
+  --color-washi-dim: #e6d8bd;
+  --color-shu: #b5452e;         /* 朱 — vermillion */
+  --color-shu-deep: #8f3320;
+  --color-ai: #2c4a55;          /* 藍 — indigo teal */
+  --color-matcha: #6f7a4d;      /* 抹茶 — muted green */
+  --color-kincha: #8a5a2b;      /* 金茶 — golden brown */
+  --color-wood: #4a3526;        /* shelf wood */
+  --color-wood-dark: #2e2018;
+  --color-wood-edge: #5e4530;
+  --color-gold: #b8924a;        /* 金 — foil */
+
+  --font-mincho: 'Zen Old Mincho', 'Shippori Mincho', serif;
+  --font-display: 'Shippori Mincho', serif;
+  --font-latin: 'Cormorant Garamond', serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--color-sumi);
+  color: var(--color-washi);
+  font-family: var(--font-mincho);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* paper grain overlay */
+.grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* vertical Japanese text for spines */
+.tategaki {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-feature-settings: 'palt' 1;
+}
+
+.hide-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.hide-scroll::-webkit-scrollbar { display: none; }
+
+/* shelf wood plank texture */
+.wood-shelf {
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 22%),
+    repeating-linear-gradient(
+      90deg,
+      var(--color-wood) 0px,
+      var(--color-wood-edge) 2px,
+      var(--color-wood) 5px,
+      var(--color-wood) 18px
+    ),
+    linear-gradient(180deg, var(--color-wood-edge), var(--color-wood-dark));
+  box-shadow:
+    inset 0 6px 14px rgba(0,0,0,0.55),
+    inset 0 -3px 6px rgba(0,0,0,0.4),
+    0 14px 26px rgba(0,0,0,0.6);
+}
+
+.book-back {
+  background:
+    linear-gradient(90deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 12%, rgba(0,0,0,0) 88%, rgba(0,0,0,0.5) 100%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 3px);
+}
+
+/* page edges (天 — top of pages) */
+.page-edge {
+  background: repeating-linear-gradient(
+    90deg,
+    #d8c8a6 0px,
+    #c4b088 1px,
+    #ded0b0 2px,
+    #d8c8a6 3px
+  );
+}
+
+@keyframes float-firefly {
+  0%, 100% { transform: translate(0, 0); opacity: 0.2; }
+  50% { transform: translate(12px, -18px); opacity: 0.9; }
+}
+
+@keyframes drift {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+::selection {
+  background: var(--color-shu);
+  color: var(--color-washi);
+}
